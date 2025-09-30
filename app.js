@@ -1,3 +1,6 @@
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.module.js";
+import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.158.0/examples/jsm/controls/OrbitControls.js";
+
 const STORAGE_KEYS = {
   planets: "solar-planets",
   formula: "solar-formula"
@@ -117,7 +120,7 @@ const camera = new THREE.PerspectiveCamera(
 camera.position.set(-140, 90, 200);
 camera.lookAt(0, 0, 0);
 
-const controls = new THREE.OrbitControls(camera, renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.minDistance = 40;
 controls.maxDistance = 1200;
