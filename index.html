@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulador avanzado del sistema solar</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/js/controls/OrbitControls.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div id="top-bar">
+      <div class="time">Tiempo simulado: <span id="time-value">0d 00h 00m</span></div>
+      <div class="time-controls">
+        <button class="time-btn" data-speed="0.5">0.5x</button>
+        <button class="time-btn active" data-speed="1">1x</button>
+        <button class="time-btn" data-speed="2">2x</button>
+        <button class="time-btn" data-speed="5">5x</button>
+        <button id="pause-btn" class="secondary">Pausar</button>
+        <button id="config-btn" class="secondary">Configuración</button>
+      </div>
+    </div>
+    <div id="renderer-container"></div>
+
+    <aside id="planet-panel" class="hidden">
+      <div class="panel-header">
+        <h2 id="planet-name">Planeta</h2>
+        <button id="close-panel" aria-label="Cerrar panel">×</button>
+      </div>
+      <div class="panel-body">
+        <label>
+          Masa (kg)
+          <input type="number" id="planet-mass" min="0" step="1" />
+        </label>
+        <label>
+          Distancia al Sol (km)
+          <input type="number" id="planet-distance" min="1" step="1000" />
+        </label>
+      </div>
+      <div class="panel-footer">
+        <button id="save-planet" class="primary">Guardar cambios</button>
+      </div>
+    </aside>
+
+    <div id="config-modal" class="hidden">
+      <div class="modal-content">
+        <div class="panel-header">
+          <h2>Configuración general</h2>
+          <button id="close-config" aria-label="Cerrar configuración">×</button>
+        </div>
+        <div class="panel-body">
+          <p>
+            Fórmula de Newton utilizada para calcular la fuerza gravitatoria
+            entre el Sol y cada planeta. Puedes modificarla para experimentar
+            con la simulación. Usa las variables <code>G</code>,
+            <code>m1</code>, <code>m2</code> y <code>r</code>.
+          </p>
+          <textarea id="formula-input" rows="4"></textarea>
+          <p class="hint">
+            Valor por defecto: <code>G * m1 * m2 / (r * r)</code>
+          </p>
+          <div id="formula-error" role="alert"></div>
+        </div>
+        <div class="panel-footer">
+          <button id="save-formula" class="primary">Aplicar fórmula</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
